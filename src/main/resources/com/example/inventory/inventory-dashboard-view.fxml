@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" styleClass="screen" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.inventory.controller.DashboardController">
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18" />
+    </padding>
+    <children>
+        <Label text="Inventory Manager Dashboard" styleClass="title" />
+        <Label text="Manage stock quickly across your catalog" styleClass="subtitle" />
+
+        <VBox spacing="12" styleClass="card">
+            <children>
+                <GridPane hgap="12" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15" />
+                        <ColumnConstraints percentWidth="35" />
+                        <ColumnConstraints percentWidth="15" />
+                        <ColumnConstraints percentWidth="35" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="ID" styleClass="section-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="idField" editable="false" promptText="Auto" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                        <Label text="SKU" styleClass="section-label" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                        <TextField fx:id="skuField" promptText="SKU-1001" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+
+                        <Label text="Name" styleClass="section-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="nameField" promptText="Laptop" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                        <Label text="Quantity" styleClass="section-label" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                        <TextField fx:id="quantityField" promptText="50" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+
+                        <Label text="Unit Price" styleClass="section-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <TextField fx:id="priceField" promptText="499.99" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                        <Label fx:id="itemCountLabel" text="Items: 0" styleClass="count-badge" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+                    </children>
+                </GridPane>
+
+                <HBox spacing="10" styleClass="toolbar">
+                    <children>
+                        <Button text="Add" onAction="#handleAdd" styleClass="btn-primary" />
+                        <Button text="Update" onAction="#handleUpdate" styleClass="btn-secondary" />
+                        <Button text="Delete" onAction="#handleDelete" styleClass="btn-danger" />
+                        <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+                        <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="70" />
+                <TableColumn fx:id="skuColumn" text="SKU" prefWidth="180" />
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="260" />
+                <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="120" />
+                <TableColumn fx:id="priceColumn" text="Unit Price" prefWidth="150" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

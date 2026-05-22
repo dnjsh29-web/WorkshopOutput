@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" styleClass="screen" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.inventory.controller.ReportsController">
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18" />
+    </padding>
+    <children>
+        <Label text="Reports" styleClass="title" />
+        <Label text="Quick summary from your Supabase inventory" styleClass="subtitle" />
+
+        <HBox spacing="12">
+            <children>
+                <VBox spacing="4" styleClass="card" prefWidth="220">
+                    <children>
+                        <Label text="Total Products" styleClass="section-label"/>
+                        <Label fx:id="totalProductsLabel" text="0" styleClass="title"/>
+                    </children>
+                </VBox>
+                <VBox spacing="4" styleClass="card" prefWidth="220">
+                    <children>
+                        <Label text="Total Units" styleClass="section-label"/>
+                        <Label fx:id="totalUnitsLabel" text="0" styleClass="title"/>
+                    </children>
+                </VBox>
+                <VBox spacing="4" styleClass="card" prefWidth="260">
+                    <children>
+                        <Label text="Inventory Value" styleClass="section-label"/>
+                        <Label fx:id="inventoryValueLabel" text="0.00" styleClass="title"/>
+                    </children>
+                </VBox>
+                <VBox alignment="BOTTOM_RIGHT" prefWidth="160">
+                    <children>
+                        <Button text="Refresh" onAction="#refresh" styleClass="btn-secondary"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Low Stock (&lt;=10)" styleClass="section-label"/>
+                <TableView fx:id="lowStockTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="lowSkuColumn" text="SKU" prefWidth="230"/>
+                        <TableColumn fx:id="lowNameColumn" text="Name" prefWidth="340"/>
+                        <TableColumn fx:id="lowQtyColumn" text="Quantity" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</VBox>
